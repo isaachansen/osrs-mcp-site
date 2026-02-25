@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSRS MCP Companion — Connect AI to Old School RuneScape</title>
+  <meta name="description" content="Free, open-source, privacy-first system that connects AI assistants like Claude to your Old School RuneScape data. 13 tools, fully local, zero cloud costs.">
+  <meta name="keywords" content="OSRS, Old School RuneScape, MCP, Model Context Protocol, Claude, AI, RuneLite, plugin">
+  <meta name="author" content="isaac">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OSRS MCP Companion">
+  <meta property="og:description" content="Connect AI assistants to Old School RuneScape. 13 tools, fully local, zero cloud costs.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/osrs-companion-logo.png">
+  <meta property="og:image" content="assets/osrs-companion-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="assets/osrs-companion-logo.png" alt="OSRS MCP Companion logo" class="nav-logo-img">
+        OSRS MCP Companion
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isaachansen/osrs-companion" class="btn btn-sm" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <img src="assets/osrs-companion-logo.png" alt="OSRS MCP Companion logo" class="hero-logo">
+      <div class="hero-badge">Free &amp; Open Source &middot; BSD 2-Clause</div>
+      <h1>Connect AI to <span class="text-gold">Old School RuneScape</span></h1>
+      <p class="hero-sub">A two-part system that gives AI assistants like Claude access to your OSRS data. 13 tools covering wiki, prices, and deep personal account data &mdash; fully local, zero cloud costs, privacy-first.</p>
+      <div class="hero-actions">
+        <a href="#install" class="btn btn-primary btn-lg">Get Started</a>
+        <a href="https://github.com/isaachansen/osrs-companion" class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">Claude Desktop / Claude Code</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="terminal-prompt">You:</span> What quests do I still need for Recipe for Disaster?</p>
+          <p><span class="terminal-ai">Claude:</span> Let me check your quest log and the wiki requirements...</p>
+          <p class="terminal-dim">&#9632; Calling <span class="text-gold">get_my_quests</span> &middot; <span class="text-gold">search</span>("Recipe for Disaster")</p>
+          <p><span class="terminal-ai">Claude:</span> You've completed 6 of the 10 sub-quests. You still need:<br>&nbsp;&nbsp;&#8226; Freeing Sir Amik Varze (requires 107 QP)<br>&nbsp;&nbsp;&#8226; Freeing King Awowogei (requires Monkey Madness)<br>&nbsp;&nbsp;&#8226; Freeing the Lumbridge Guide<br>&nbsp;&nbsp;&#8226; Defeating the Culinaromancer (final boss)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why OSRS MCP Companion?</h2>
+        <p>Everything runs on your machine. No accounts, no API keys, no subscriptions.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>100% Local &amp; Private</h3>
+          <p>All player data stays on your machine as local JSON files. The RuneLite plugin makes zero network requests. Nothing is sent to any server or third party.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <h3>Zero Cost</h3>
+          <p>No cloud services, no API keys, no subscriptions. One npm command and one RuneLite plugin &mdash; that's it. Free and open source under BSD 2-Clause.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>13 Powerful Tools</h3>
+          <p>Wiki search, GE price lookups, and 9 deep player data tools covering bank, stats, quests, equipment, inventory, diaries, and combat achievements.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Easy Setup</h3>
+          <p>Add one config block to Claude Desktop or Claude Code. The MCP server auto-installs from npm. Install the RuneLite plugin and you're done.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <h3>Open Standard</h3>
+          <p>Built on MCP (Model Context Protocol), an open standard by Anthropic for connecting AI to tools. Works with Claude Desktop and Claude Code out of the box.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Multi-Character</h3>
+          <p>Each character gets its own JSON file. Switch between accounts seamlessly &mdash; your AI assistant can query any synced character's data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="section section-alt" id="tools">
+    <div class="container">
+      <div class="section-header">
+        <h2>13 Tools at Your AI's Fingertips</h2>
+        <p>From wiki lookups to deep account data, everything your AI needs to help you play.</p>
+      </div>
+
+      <div class="tools-group">
+        <div class="tools-group-header">
+          <div class="tools-group-badge">No plugin needed</div>
+          <h3>Wiki &amp; Price Tools</h3>
+          <p>Work standalone &mdash; search the wiki, get page summaries, and check Grand Exchange prices.</p>
+        </div>
+        <div class="tools-table-wrap">
+          <table class="tools-table">
+            <thead>
+              <tr><th>Tool</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>search</code></td><td>Search the OSRS Wiki for articles matching a query</td></tr>
+              <tr><td><code>summary</code></td><td>Get the introductory summary of any OSRS Wiki page</td></tr>
+              <tr><td><code>price</code></td><td>Look up current Grand Exchange buy/sell prices for any item</td></tr>
+              <tr><td><code>player</code></td><td>Fetch player data via the WikiSync RuneLite plugin</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tools-group">
+        <div class="tools-group-header">
+          <div class="tools-group-badge badge-purple">Requires RuneLite plugin</div>
+          <h3>Player Sync Tools</h3>
+          <p>Deep access to your character data &mdash; bank, stats, quests, gear, and more.</p>
+        </div>
+        <div class="tools-table-wrap">
+          <table class="tools-table">
+            <thead>
+              <tr><th>Tool</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>list_synced_players</code></td><td>List all players who have synced data on this machine</td></tr>
+              <tr><td><code>get_my_profile</code></td><td>Full player summary &mdash; stats, quest count, bank size, diary progress</td></tr>
+              <tr><td><code>get_my_bank</code></td><td>Search/browse bank contents, filter by tab or item name</td></tr>
+              <tr><td><code>get_my_stats</code></td><td>Skill levels and XP, optionally filter to a specific skill</td></tr>
+              <tr><td><code>get_my_quests</code></td><td>Quest completion status, filter by state or search by name</td></tr>
+              <tr><td><code>get_my_equipment</code></td><td>Currently equipped items</td></tr>
+              <tr><td><code>get_my_inventory</code></td><td>Current inventory contents</td></tr>
+              <tr><td><code>get_my_diaries</code></td><td>Achievement diary completion by region</td></tr>
+              <tr><td><code>get_my_combat_achievements</code></td><td>Combat achievement tier/task completion</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Two parts working together &mdash; the plugin writes, the MCP server reads.</p>
+      </div>
+      <div class="diagram">
+        <div class="diagram-step">
+          <div class="diagram-number">1</div>
+          <div class="diagram-card">
+            <h4>RuneLite Plugin</h4>
+            <p>Saves your player data (stats, bank, quests, gear, diaries) as local JSON files to <code>~/.runelite/mcp-sync/</code></p>
+          </div>
+        </div>
+        <div class="diagram-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="diagram-step">
+          <div class="diagram-number">2</div>
+          <div class="diagram-card">
+            <h4>Local JSON Files</h4>
+            <p>One file per character, updated on changes and periodically. Contains all your synced data categories.</p>
+          </div>
+        </div>
+        <div class="diagram-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="diagram-step">
+          <div class="diagram-number">3</div>
+          <div class="diagram-card">
+            <h4>MCP Server</h4>
+            <p>Reads the JSON files and exposes 13 tools to your AI assistant via the Model Context Protocol.</p>
+          </div>
+        </div>
+        <div class="diagram-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="diagram-step">
+          <div class="diagram-number">4</div>
+          <div class="diagram-card">
+            <h4>AI Assistant</h4>
+            <p>Claude can now query your bank, stats, quests &mdash; plus search the wiki and look up GE prices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sync details -->
+      <div class="sync-details">
+        <h3>What Gets Synced</h3>
+        <div class="sync-grid">
+          <div class="sync-item">
+            <span class="sync-label">Skill Levels &amp; XP</span>
+            <span class="sync-trigger">On login + stat changes</span>
+          </div>
+          <div class="sync-item">
+            <span class="sync-label">Bank Contents</span>
+            <span class="sync-trigger">When you open your bank</span>
+          </div>
+          <div class="sync-item">
+            <span class="sync-label">Inventory</span>
+            <span class="sync-trigger">On item changes</span>
+          </div>
+          <div class="sync-item">
+            <span class="sync-label">Equipment</span>
+            <span class="sync-trigger">On equipment changes</span>
+          </div>
+          <div class="sync-item">
+            <span class="sync-label">Quest Status</span>
+            <span class="sync-trigger">Polled every ~18 seconds</span>
+          </div>
+          <div class="sync-item">
+            <span class="sync-label">Achievement Diaries</span>
+            <span class="sync-trigger">Polled every ~18 seconds</span>
+          </div>
+          <div class="sync-item">
+            <span class="sync-label">Combat Achievements</span>
+            <span class="sync-trigger">Polled every ~18 seconds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation -->
+  <section class="section section-alt" id="install">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get Started in Minutes</h2>
+        <p>Two quick steps and you're ready to go.</p>
+      </div>
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="install-step-number">Step 1</div>
+          <h3>Install the RuneLite Plugin</h3>
+          <p>Search for <strong>"MCP Sync"</strong> in the RuneLite Plugin Hub and install it. Log into RuneScape and your data will start syncing automatically.</p>
+          <div class="install-config">
+            <h4>Plugin Configuration</h4>
+            <ul>
+              <li>Save interval: default 60s (minimum 30s)</li>
+              <li>Individual toggles for each data category</li>
+              <li>All data saved locally to <code>~/.runelite/mcp-sync/</code></li>
+            </ul>
+          </div>
+          <a href="https://github.com/isaachansen/runelite-mcp-sync" class="btn btn-outline" target="_blank" rel="noopener">View Plugin on GitHub</a>
+        </div>
+        <div class="install-step">
+          <div class="install-step-number">Step 2</div>
+          <h3>Add the MCP Server</h3>
+          <p>Add this to your Claude Desktop or Claude Code MCP settings:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>MCP Configuration</span>
+              <button class="copy-btn" data-copy="config" aria-label="Copy to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
+            <pre><code id="config-code">{
+  "mcpServers": {
+    "osrs-companion": {
+      "command": "npx",
+      "args": ["-y", "osrs-companion"]
+    }
+  }
+}</code></pre>
+          </div>
+          <p class="install-note">That's it &mdash; one command, auto-installs from npm. No API keys needed.</p>
+          <a href="https://www.npmjs.com/package/osrs-companion" class="btn btn-outline" target="_blank" rel="noopener">View on npm</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="section" id="use-cases">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Can You Ask?</h2>
+        <p>A few examples of what's possible when your AI has full access to your OSRS data.</p>
+      </div>
+      <div class="usecases-grid">
+        <div class="usecase-card">
+          <div class="usecase-icon">&#9876;</div>
+          <p>&ldquo;What quests do I still need to complete for Recipe for Disaster?&rdquo;</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-icon">&#128176;</div>
+          <p>&ldquo;Based on my bank, what's my total wealth at current GE prices?&rdquo;</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-icon">&#9881;</div>
+          <p>&ldquo;What's the best gear upgrade I can afford right now?&rdquo;</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-icon">&#9935;</div>
+          <p>&ldquo;How much XP do I need for 99 Mining and what's the fastest method?&rdquo;</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-icon">&#128200;</div>
+          <p>&ldquo;Look up the current price of Dragon bones on the GE.&rdquo;</p>
+        </div>
+        <div class="usecase-card">
+          <div class="usecase-icon">&#128214;</div>
+          <p>&ldquo;What are the requirements for Desert Treasure 2?&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-cta">
+    <div class="container">
+      <h2>Ready to Level Up Your AI?</h2>
+      <p>Get started in minutes. Free, open source, and entirely local.</p>
+      <div class="hero-actions">
+        <a href="#install" class="btn btn-primary btn-lg">Get Started</a>
+        <a href="https://github.com/isaachansen/osrs-companion" class="btn btn-outline btn-lg" target="_blank" rel="noopener">Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/osrs-companion-logo.png" alt="OSRS MCP Companion logo" class="footer-logo-img">
+            OSRS MCP Companion
+          </div>
+          <p>Connecting AI assistants to Old School RuneScape. Built by <a href="https://github.com/isaachansen" target="_blank" rel="noopener">isaac</a>.</p>
+        </div>
+        <div class="footer-links-group">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://www.npmjs.com/package/osrs-companion" target="_blank" rel="noopener">npm Package</a></li>
+            <li><a href="https://github.com/isaachansen/osrs-companion" target="_blank" rel="noopener">MCP Server (GitHub)</a></li>
+            <li><a href="https://github.com/isaachansen/runelite-mcp-sync" target="_blank" rel="noopener">RuneLite Plugin (GitHub)</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="https://oldschool.runescape.wiki" target="_blank" rel="noopener">OSRS Wiki</a></li>
+            <li><a href="https://runelite.net" target="_blank" rel="noopener">RuneLite</a></li>
+            <li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">MCP Protocol</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Licensed under BSD 2-Clause. Not affiliated with Jagex or RuneLite.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
